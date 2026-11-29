@@ -1,8 +1,29 @@
 {
     "name": "deposit-payments/module-admin-deposit",
-    "description": "Magento 2 admin-only deposit payment method for orders.",
+    "description": "Magento 2 admin-only deposit payment method that preserves the full order total and records the paid deposit and balance due.",
     "type": "magento2-module",
     "license": "MIT",
+    "keywords": [
+        "magento2",
+        "adobe-commerce",
+        "magento-module",
+        "deposit-payment",
+        "partial-payment",
+        "admin-order"
+    ],
+    "homepage": "https://www.williamjameswright.co.uk/magento-modules/admin-deposit-payments",
+    "authors": [
+        {
+            "name": "William James Wright",
+            "homepage": "https://www.williamjameswright.co.uk",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "docs": "https://www.williamjameswright.co.uk/magento-modules/admin-deposit-payments",
+        "issues": "https://github.com/will-wright1/magento-deposit-payments/issues",
+        "source": "https://github.com/will-wright1/magento-deposit-payments"
+    },
     "require": {
         "php": "^8.1 || ^8.2 || ^8.3 || ^8.4",
         "magento/framework": "^103.0",

@@ -1,0 +1,39 @@
+diff --git a/src/data/magentoModules.ts b/src/data/magentoModules.ts
+--- a/src/data/magentoModules.ts
++++ b/src/data/magentoModules.ts
+@@ -38,7 +38,19 @@ export const magentoModules: MagentoModule[] = [
+     updated: "4 September 2026",
+     license: "MIT",
+     githubUrl: "https://github.com/will-wright1/magento-deposit-payments",
++    packagistUrl: "https://packagist.org/packages/deposit-payments/module-admin-deposit",
++    releaseStatus: "Stable",
++    testedCompatibility: "No live Magento runtime result is recorded for v1.0.0; package constraints declare Magento 2.4.x with PHP 8.1 or later within PHP 8, subject to Magento’s own requirements.",
++    example: {
++      title: "Example: a £250 deposit on a £1,000 order",
++      steps: [
++        "An administrator creates the £1,000 telephone or assisted-sales order and selects Deposit payment.",
++        "They enter the £250 already received. The saved order keeps its £1,000 grand total and records £250 paid and £750 due.",
++        "The order opens in Magento’s processing state, with the deposit and balance visible on the order view and grid.",
++      ],
++    },
++    registration: true,
+     requirements: [
+       "Magento Open Source or Adobe Commerce 2.4.x",
+-      "PHP 8.1, 8.2, 8.3 or 8.4",
++      "PHP 8.1 or later within PHP 8, subject to the Magento release’s PHP requirements",
+       "Access to Magento Admin order creation",
+@@ -66,4 +78,5 @@ export const magentoModules: MagentoModule[] = [
+       "Enable the method under Stores > Configuration > Sales > Payment Methods > Admin Deposit Payment.",
+       "Create an order under Sales > Orders > Create New Order and select Deposit payment.",
+       "Enter the amount already received; Magento records both the deposit and the remaining balance.",
++      "If Confirm Delete Actions 1.3.0 or later is installed, use Stores > Configuration > William James Wright > Module Registration in Default Config for shared registration or direct support.",
+     ],
+diff --git a/src/pages/MagentoModuleDetailPage.tsx b/src/pages/MagentoModuleDetailPage.tsx
+--- a/src/pages/MagentoModuleDetailPage.tsx
++++ b/src/pages/MagentoModuleDetailPage.tsx
+@@ -151,4 +151,4 @@ const MagentoModuleDetailPage: React.FC = () => {
+               </div>
+               <div className="flex flex-wrap gap-3 md:justify-end">
+-                <Link to={`/magento-modules?purpose=support&module=${module.slug}#${sharedRegistrationAnchor}`} className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-semibold hover:border-primary">Get direct module support</Link>
++                <Link to={`/magento-modules?purpose=support&module=${encodeURIComponent(`${module.slug}@${module.version}`)}#${sharedRegistrationAnchor}`} className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-semibold hover:border-primary">Get direct module support</Link>
+                 <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground">Discuss a custom module <ArrowRight className="h-4 w-4" /></Link>
