@@ -1,7 +1,7 @@
 # Magento 2 Admin Deposit Payment v1.0.1
 
-This proposed patch release connects the package to its maintained project
-guide and support routes. Runtime behaviour is unchanged from v1.0.0.
+Released 29 November 2026. This documentation and package metadata update
+connects the module to its project guide and support routes.
 
 ## Changed
 
@@ -16,7 +16,3 @@ guide and support routes. Runtime behaviour is unchanged from v1.0.0.
 - Package: <https://packagist.org/packages/deposit-payments/module-admin-deposit>
 - Guide: <https://www.williamjameswright.co.uk/magento-modules/admin-deposit-payments>
 - Source: <https://github.com/will-wright1/magento-deposit-payments>
-
-Before publishing, replace this draft heading with the final release date,
-confirm the website catalogue deployment, create the `v1.0.1` GitHub release
-and verify Packagist resolves that exact version and displays the new homepage.
